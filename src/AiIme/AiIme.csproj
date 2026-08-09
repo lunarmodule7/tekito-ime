@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>TekitoIME</AssemblyName>
+    <RootNamespace>AiIme</RootNamespace>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <Version>0.2.0</Version>
+    <Product>Tekito IME</Product>
+    <AssemblyTitle>Tekito IME for Windows</AssemblyTitle>
+    <Description>NoSpaceのコンセプトを踏襲した、テキトーなローマ字入力をAIが正しい日本語に変換する入力支援ツール</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.8" />
+  </ItemGroup>
+
+  <!-- System.Windows.Automation(キャレット位置取得用)はUseWPF=trueで既に参照済み -->
+
+</Project>

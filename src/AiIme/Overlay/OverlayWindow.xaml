@@ -1,0 +1,77 @@
+<Window x:Class="AiIme.Overlay.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tekito IME 変換パネル"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        SizeToContent="Height"
+        Width="440"
+        Background="Transparent"
+        AllowsTransparency="True"
+        Deactivated="Window_Deactivated">
+    <Border x:Name="RootBorder" Background="#FF1E1E1E" BorderBrush="#FF3D6FB4" BorderThickness="1" CornerRadius="4" Padding="10">
+        <StackPanel>
+            <!-- LiveSetting="Assertive": 状態変化(変換中/受信中/結果/エラー)をスクリーンリーダーへ即時通知する -->
+            <TextBlock x:Name="StatusText"
+                       Text="ローマ字を入力して Enter"
+                       Foreground="#FF9AA5B1"
+                       FontSize="12"
+                       FontWeight="Bold"
+                       Margin="2,0,2,6"
+                       AutomationProperties.LiveSetting="Assertive"/>
+            <TextBox x:Name="InputBox"
+                     FontSize="16"
+                     Padding="6"
+                     Background="#FF2A2A2A"
+                     Foreground="White"
+                     BorderThickness="1"
+                     BorderBrush="#FF444444"
+                     AcceptsReturn="False"
+                     InputMethod.IsInputMethodEnabled="False"
+                     AutomationProperties.Name="ローマ字入力"
+                     AutomationProperties.HelpText="変換したいローマ字を入力し、Enterキーを押すとAIが日本語へ変換します"
+                     PreviewKeyDown="InputBox_PreviewKeyDown"
+                     TextChanged="InputBox_TextChanged"/>
+            <!-- AIを呼ばないローカル完結のローマ字→ひらがな下書き表示。読めないローマ字の
+                 羅列を減らすためのライブプレビュー(最終変換はAIが行う)。 -->
+            <TextBlock x:Name="RomajiPreviewText"
+                       FontSize="13"
+                       Foreground="#FF6E9ACC"
+                       Margin="4,4,4,0"
+                       TextWrapping="Wrap"
+                       AutomationProperties.Name="ローマ字の下書き表示"/>
+            <TextBox x:Name="ResultBox"
+                     FontSize="16"
+                     Padding="6"
+                     Background="#FF243228"
+                     Foreground="White"
+                     BorderThickness="2"
+                     BorderBrush="#FF4CAF7A"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     Visibility="Collapsed"
+                     AutomationProperties.Name="変換結果"
+                     AutomationProperties.HelpText="変換結果です。編集してEnterで確定、Tabで再指示、Escで取消できます"
+                     PreviewKeyDown="ResultBox_PreviewKeyDown"/>
+            <TextBox x:Name="RefineBox"
+                     FontSize="13"
+                     Padding="6"
+                     Margin="0,6,0,0"
+                     Background="#FF33291E"
+                     Foreground="White"
+                     BorderThickness="2"
+                     BorderBrush="#FFB2732E"
+                     AcceptsReturn="False"
+                     Visibility="Collapsed"
+                     AutomationProperties.Name="AIへの追加指示"
+                     AutomationProperties.HelpText="変換結果への追加指示を入力し、Enterで再変換します"
+                     PreviewKeyDown="RefineBox_PreviewKeyDown"/>
+            <TextBlock x:Name="HintText"
+                       FontSize="10"
+                       Foreground="#FF6E7681"
+                       Margin="2,6,2,0"/>
+        </StackPanel>
+    </Border>
+</Window>
