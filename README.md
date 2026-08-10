@@ -1,9 +1,15 @@
-# Tekito IME for Windows
+<p align="center">
+  <img src="assets/tekito-ime-wordmark.svg" alt="Tekito IME" width="420">
+</p>
 
-NoSpace のコンセプトを踏襲した、AI(Claude / OpenAI)を使う日本語入力支援ツール。
+<p align="center">
+NoSpace のコンセプトを踏襲した、AI(Claude / OpenAI)を使う日本語入力支援ツール。<br>
 テキトーに(緩く)打ったローマ字を、AIが自然な日本語(漢字仮名交じり文)に変換する。
+</p>
 
-ライセンス: [MIT](LICENSE)
+<p align="center">
+  <a href="LICENSE">MIT License</a>
+</p>
 
 ## 構成
 
